@@ -7,7 +7,7 @@
     build(root) {
       const beats = [
         { w: 'W02', t: 'Variables, operators, decisions, loops and arrays', d: 'store values and control the flow of a program' },
-        { w: 'W03', t: 'Classes, objects, methods, access and this', d: 'group data and behaviour into reusable types' },
+        { w: 'W03', t: 'Classes, objects, methods, access and this', d: 'group data and behavior into reusable types' },
         { w: 'W04', t: 'Constructors, overloading, static and garbage collection', d: 'create objects in a valid state and manage them in memory' }
       ];
       const list = h('div.end-beats', beats.map((b, k) => h('div.end-beat', { 'data-step': k },

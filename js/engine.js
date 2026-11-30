@@ -432,7 +432,7 @@
       if (t && (t.tagName === 'INPUT' && t.type !== 'range' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key;
-      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); if (t && t.tagName === 'BUTTON' && (k === ' ' || k === 'Enter')) return; Deck.next(); }
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); if (t && t.tagName === 'BUTTON') t.blur(); Deck.next(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); Deck.prev(); }
       else if (k === 'Home') show(0, 0, -1);
       else if (k === 'End') show(Deck.slides.length - 1, 0, 1);

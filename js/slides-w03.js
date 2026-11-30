@@ -1404,7 +1404,7 @@ public class Demo {
       B.appendChild(place(h('div.w03-lane-h', 'Outside code · main()'), 0, 0, 540));
       const tryL = place(h('div.w03-try', 'If outside code tried:'), 0, 58, 540);
       const c1 = place(h('div.w03-code-chip', { html: hl('account.tuitionBalance = 25;') }), 0, 100, 540);
-      const err = place(h('div.w03-err', 'error: tuitionBalance has private access in StudentAccount'), 0, 176, 540);
+      const err = place(h('div.w03-err', 'Not allowed: a private member can be accessed only from inside the same class.'), 0, 176, 540);
       const c2 = place(h('div.w03-code-chip', { html: hl('account.addPayment(25);') }), 0, 346, 520);
       const c3 = place(h('div.w03-code-chip', { html: hl('account.showTuitionBalance();') }), 0, 524, 520);
       B.append(tryL, c1, err, c2, c3);

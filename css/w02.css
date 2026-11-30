@@ -344,12 +344,13 @@
 .w02-ladder { display: grid; grid-template-columns: 740px 1fr; gap: 64px; flex: 1; min-height: 0; }
 .w02-ladder .col { gap: 20px; }
 .w02-ladder-r { gap: 26px !important; padding-right: 24px; }
-.w02-ruler { position: relative; padding-top: 8px; margin-bottom: 30px; }
+.w02-ruler { position: relative; padding-top: 34px; margin-bottom: 4px; }
 .w02-bands { display: flex; height: 44px; border-radius: 12px; overflow: hidden; gap: 3px; }
 .w02-band { display: grid; place-items: center; background: var(--panel-2); font-family: var(--mono); font-size: 24px; font-weight: 650; color: var(--ink-3); transition: background .4s, color .4s; }
 .w02-band.on { background: color-mix(in srgb, var(--accent) 45%, var(--panel)); color: var(--ink); }
-.w02-pin { position: absolute; top: -2px; width: 0; height: 64px; border-left: 4px solid var(--ink); transition: left .45s var(--ease); }
-.w02-pin span { position: absolute; top: -40px; left: -2px; transform: translateX(-50%); font-family: var(--mono); font-size: 26px; font-weight: 650; }
+.w02-pin { position: absolute; top: 0; width: 0; height: 22px; border-left: 4px solid var(--ink); transition: left .45s var(--ease); }
+.w02-pin::after { content: ""; position: absolute; left: -11px; top: 18px; border: 9px solid transparent; border-top: 10px solid var(--ink); }
+.w02-pin span { position: absolute; top: -38px; left: -2px; transform: translateX(-50%); font-family: var(--mono); font-size: 26px; font-weight: 650; }
 .w02-ticks { position: relative; height: 28px; margin-top: 8px; }
 .w02-ticks span { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-size: 24px; color: var(--ink-3); }
 .w02-rungs { display: flex; flex-direction: column; gap: 14px; }

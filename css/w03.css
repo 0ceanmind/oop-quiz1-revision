@@ -398,7 +398,7 @@
 /* ---------- 27 · encapsulation ---------- */
 .w03-try { font-size: 26px; color: var(--ink-3); opacity: 0; transition: opacity .5s; }
 .w03-try.on { opacity: 1; }
-.w03-err { font-family: var(--mono); font-size: 24px; line-height: 1.4; color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); border-radius: 14px; padding: 14px 18px; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.w03-err { font-family: var(--sans); font-size: 26px; line-height: 1.4; color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); border-radius: 14px; padding: 14px 18px; opacity: 0; transform: translateY(-8px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
 .w03-err.on { opacity: 1; transform: none; }
 
 /* ---------- 28 · what is this ---------- */

@@ -91,7 +91,7 @@
           <div class="seg" id="fb"><button data-v="1">After each question</button><button data-v="0">At the end</button></div></div>
       </div>
       <button class="cta" id="go">Start the exam <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      <p class="note">Every answer cites the lecture page it comes from. These are practice questions written from the slides and checked by a second examiner; none of them is taken from a past paper.</p>`;
+      <p class="note">Every answer cites the lecture page it comes from. These are practice questions written from the lecture slides, re-checked against them question by question, and every code question was compiled and run with Java; none of them is taken from a past paper.</p>`;
     const wk = app.querySelector('#wk'), fb = app.querySelector('#fb');
     const sync = () => {
       const all = state.weeks.length === 3;
@@ -152,7 +152,7 @@
       app.innerHTML = `<div class="q-card">${head}<h2>${esc(q.prompt)}</h2>
         <textarea id="ans" placeholder="Write your definition in one or two sentences…" spellcheck="true">${esc(it.text)}</textarea>
         <div id="fbk"></div>
-        <div class="actions"><button class="cta" id="next">${it.done ? (num === total ? 'See my result' : 'Next question') : 'Check my definition'}</button><span class="hint">Your answer is compared with the key ideas of the lecture definition</span></div></div>`;
+        <div class="actions"><button class="cta" id="next">${(it.done || !state.instant) ? (num === total ? (state.instant ? 'See my result' : 'Finish') : 'Next question') : 'Check my definition'}</button><span class="hint">${state.instant ? 'Your answer is compared with the key ideas of the lecture definition' : 'Answers and marks appear at the end'}</span></div></div>`;
       const ta = app.querySelector('#ans'), next = app.querySelector('#next');
       ta.oninput = () => { it.text = ta.value; };
       if (!it.done) setTimeout(() => ta.focus(), 50);
@@ -167,8 +167,9 @@
           <div class="grade" id="gr"><span class="muted" style="align-self:center;margin-right:6px">Your mark</span>${[2, 1, 0].map(g => `<button data-g="${g}" class="${it.grade === g ? 'on' : ''}">${g} / 2</button>`).join('')}</div></div>`;
         app.querySelector('#gr').onclick = e => { const g = e.target.dataset.g; if (g == null) return; it.grade = +g; app.querySelectorAll('#gr button').forEach(b => b.classList.toggle('on', +b.dataset.g === it.grade)); };
       };
-      if (it.done) showKey();
+      if (it.done && state.instant) showKey();
       next.onclick = () => {
+        if (!state.instant) { it.done = true; it.grade = null; advance(); return; }
         if (!it.done) { it.done = true; showKey(); next.textContent = num === total ? 'See my result' : 'Next question'; return; }
         advance();
       };
@@ -182,7 +183,7 @@
     else results();
   }
 
-  function results() {
+  function results(keep) {
     keyHandler = null;
     state.items.forEach(it => { if (it.kind === 'def' && it.grade == null) { it.hits = it.q.keywords.map(kw => hit(it.text, kw)); const cov = it.hits.filter(Boolean).length / it.q.keywords.length; it.grade = cov >= .75 ? 2 : cov >= .4 ? 1 : 0; } });
     const total = state.items.reduce((n, it) => n + score(it), 0), out = state.items.reduce((n, it) => n + max(it), 0);
@@ -207,11 +208,18 @@
           <p class="rv-q">${esc(q.prompt)}</p>
           <p><span class="lbl">Your answer · </span>${it.text.trim() ? esc(it.text) : '—'}</p>
           <p><span class="lbl">Lecture definition · </span>${esc(q.modelAnswer)}</p>
+          <div class="kws">${q.keywords.map((kw, j) => `<span class="kw ${it.hits && it.hits[j] ? 'hit' : ''}">${esc(kw)}</span>`).join('')}</div>
+          <div class="grade" data-item="${k}"><span class="muted" style="align-self:center;margin-right:6px">Adjust your mark</span>${[2, 1, 0].map(g => `<button data-g="${g}" class="${it.grade === g ? 'on' : ''}">${g} / 2</button>`).join('')}</div>
           <p class="muted" style="font-size:.8em;font-family:var(--mono)">Source · ${esc(q.slideRef)}</p></div>`;
       }).join('')}</div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => app.querySelectorAll('.track i').forEach(i => i.style.width = i.dataset.w + '%')));
     app.querySelector('#again').onclick = () => { draw(); question(); };
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    app.querySelectorAll('.grade[data-item]').forEach(gr => gr.onclick = e => {
+      const g = e.target.dataset.g; if (g == null) return;
+      state.items[+gr.dataset.item].grade = +g;
+      const y = window.scrollY; results(true); window.scrollTo(0, y);
+    });
+    if (!keep) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   let keyHandler = null;
